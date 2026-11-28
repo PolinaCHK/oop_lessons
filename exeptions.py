@@ -16,4 +16,9 @@ class TooBigAmountError(BankError):
             f"Недостаточно средств баланс {balance}, запрошенная сумма {amount}"
         )
 
-print()
+class ThisAccountTypeAlreadyExistsError(BankError):
+    def __init__(self, account_type):
+        self.account_type = account_type
+        super().__init__(
+            f"Тип аккаунта {account_type} уже существует у клиента"
+        )
